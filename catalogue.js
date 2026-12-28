@@ -51,7 +51,7 @@
 
   // ---- lightbox (prev/next, swipe, Esc, close button, focus trap) ----
   var lb = document.createElement("div"); lb.className = "clb"; lb.hidden = true; lb.setAttribute("role", "dialog"); lb.setAttribute("aria-modal", "true"); lb.setAttribute("aria-label", "Photo viewer");
-  lb.innerHTML = '<button type="button" class="clb-x" aria-label="Close">&times;</button><button type="button" class="clb-p" aria-label="Previous photo">&lsaquo;</button><figure><img alt=""><figcaption></figcaption></figure><button type="button" class="clb-n" aria-label="Next photo">&rsaquo;</button>';
+  lb.innerHTML = '<button type="button" class="clb-x" aria-label="Close">Close</button><button type="button" class="clb-p" aria-label="Previous photo">Previous</button><figure><img alt=""><figcaption></figcaption></figure><button type="button" class="clb-n" aria-label="Next photo">Next</button>';
   document.body.appendChild(lb);
   var img = $("img", lb), cap = $("figcaption", lb), list = [], idx = 0, from = null, tx = null;
   var visible = function () { return [].slice.call(document.querySelectorAll(".cgrp:not([hidden]) .ct")); };

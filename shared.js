@@ -14,7 +14,7 @@ footer.innerHTML = `
   </div>
   <a class="brand" href="./">Jashn Lawns</a>
   <p>Khargapur Road &middot; Gomti Nagar &middot; Lucknow</p>
-  <div class="foot-base"><span>&copy; ${new Date().getFullYear()} Jashn Lawns</span><a href="#top">Back to top &uarr;</a></div>`;
+  <div class="foot-base"><span>&copy; ${new Date().getFullYear()} Jashn Lawns</span><a href="#top">Back to top</a></div>`;
 document.querySelectorAll('[data-chat]').forEach(link => {
   const enquiry = link.dataset.chat || 'I would like to enquire about hosting an event at your venue.';
   link.href = 'https://wa.me/' + SITE.phone + '?text=' + encodeURIComponent('Hello ' + SITE.brand + ', ' + enquiry);
