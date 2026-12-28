@@ -1,19 +1,13 @@
 const $ = selector => document.querySelector(selector);
 const all = selector => document.querySelectorAll(selector);
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-const {brand, phone, displayPhone, street, city, directions, embed} = SITE;
+const {brand, phone, street, city, directions, embed} = SITE;
 
-all('[data-chat]').forEach(link => {
-  const enquiry = link.dataset.chat || 'I would like to enquire about hosting an event at your venue.';
-  link.href = 'https://wa.me/' + phone + '?text=' + encodeURIComponent('Hello ' + brand + ', ' + enquiry);
-  link.target = '_blank';
-  link.rel = 'noopener';
-});
 $('address').textContent = street + ', ' + city;
 $('#map-link').href = $('#directions').href = directions;
 $('iframe').src = embed;
-$('#call').href = $('#phone').href = 'tel:+' + phone;
-$('#phone').textContent = displayPhone;
+$('#call').href = 'tel:+' + phone;
+
 const schema = document.createElement('script');
 schema.type = 'application/ld+json';
 schema.textContent = JSON.stringify({
@@ -50,7 +44,7 @@ function syncVideo() {
     video.pause();
     return;
   }
-  if (!video.hasAttribute('src')) video.src = ASSETS.video;
+  if (!video.hasAttribute('src')) video.src = matchMedia('(max-aspect-ratio: 3/4)').matches ? ASSETS.portraitVideo : ASSETS.video;
   video.play().catch(() => motion.textContent = 'Play background video');
 }
 video.onerror = () => {
@@ -73,18 +67,7 @@ preference();
 reduced.addEventListener('change',preference);
 document.addEventListener('visibilitychange',syncVideo);
 new IntersectionObserver(syncVideo).observe($('.hero'));
-let ticking = false;
-function scrollFrame() {
-  const y = window.scrollY;
-  header.classList.toggle('solid',y > 48);
-  if (y < innerHeight * 1.3) video.style.setProperty('--shift',Math.round(y * .09) + 'px');
-  ticking = false;
-}
-scrollFrame();
-addEventListener('scroll', () => {
-  if (!ticking) requestAnimationFrame(scrollFrame);
-  ticking = true;
-},{passive:true});
+new IntersectionObserver(([entry]) => header.classList.toggle('solid', !entry.isIntersecting)).observe($('#header-trigger'));
 
 const reveal = new IntersectionObserver(entries => {
   for (const entry of entries) if (entry.isIntersecting) {
@@ -111,7 +94,7 @@ function show(n) {
   $('#gallery img').style.maxWidth = Math.min(850,photo.width * 2) + 'px';
   $('#gallery figcaption').textContent = photo.title;
 }
-$('.photo').onclick = $('#photos').onclick = () => {
+$('.photo').onclick = () => {
   show(photos.indexOf(ASSETS.gallery.hall));
   dialog.showModal();
 };

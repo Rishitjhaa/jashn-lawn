@@ -7,12 +7,16 @@ function photo(file, width, height, group, title, alt, saturation, brightness, c
 window.ASSETS = {
   logo: '',
   editorial: {
+    mehndi:'assets/editorial/mehndi.jpg',
+    wedding:'assets/editorial/wedding.jpg',
+    ceremony:'assets/editorial/ceremony.jpg',
     bouquet:'assets/editorial/bouquet.jpg',
     table:'assets/editorial/table.jpg',
     garden:'assets/editorial/garden.jpg',
     lights:'assets/editorial/lights.jpg'
   },
-  video: 'assets/editorial/candlelight.mp4',
+  video: 'assets/editorial/reception-wide.mp4',
+  portraitVideo: 'assets/editorial/reception-portrait.mp4',
   poster: 'assets/editorial/candlelight.jpg',
   gallery: {
     gateway: photo('gateway',200,143,'Venue','The entrance','Illuminated Jashn Lawn sign above a red and gold entrance',.84,1.08,1.04),

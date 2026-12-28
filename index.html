@@ -14,14 +14,17 @@
 <link rel="stylesheet" href="style.css">
 <script defer src="config.js"></script>
 <script defer src="assets-config.js"></script>
+<script defer src="shared.js"></script>
 <script defer src="main.js"></script>
 </head>
 <body id="top">
 <a class="skip" href="#venue">Skip to venue</a>
 <button class="skip" id="motion">Pause background video</button>
+<div id="header-trigger" aria-hidden="true"></div>
 <header>
   <a class="brand" href="#top">Jashn Lawns</a>
-  <a class="enquire" data-chat>Enquire <span aria-hidden="true">↗</span></a>
+  <a class="explore" href="venue-catalogue.html">Explore</a>
+  <a class="enquire" data-chat>Enquire</a>
   <button id="menu" class="menu-icon" aria-label="Open menu" aria-haspopup="dialog" aria-expanded="false" aria-controls="drawer"></button>
 </header>
 <dialog id="drawer" aria-label="Site menu">
@@ -32,6 +35,7 @@
         <p>Navigation</p>
         <a href="#top">Home</a>
         <a href="#venue">The venue</a>
+        <a href="venue-catalogue.html">Explore</a>
         <a href="#celebrations">Celebrations</a>
         <a href="#location">Location</a>
       </nav>
@@ -50,14 +54,25 @@
       <p>Khargapur, Lucknow</p>
       <h1>Jashn Lawns</h1>
       <div>Weddings &amp; family gatherings</div>
-      <a class="link" data-chat>Enquire on WhatsApp</a>
+      <div class="hero-actions"><a href="venue-catalogue.html">Explore the venue</a><a data-chat>Enquire</a></div>
     </div>
     <small class="footage">Illustrative stock footage</small>
   </section>
   <section id="venue">
-    <div class="intro">
-      <h2>A place for <i>both families</i></h2>
-      <p>On Khargapur Road in Gomti Nagar, Jashn Lawns brings the wedding party together in one place. Welcome guests on the lawn and gather by the indoor stage for family photographs.</p>
+    <div class="editorial">
+      <figure class="reveal"><img data-art="bouquet" loading="lazy" alt="Sunlight falling on a wedding bouquet"></figure>
+      <div><h2>A place for<br><i>both families</i></h2>
+        <p>From the first welcome at the gate to the last family photograph, bring everyone together at Jashn Lawns in Gomti Nagar, Lucknow.</p>
+        <small>Editorial images for inspiration. See the catalogue for actual venue photographs.</small>
+      </div>
+      <figure class="reveal"><img data-art="garden" loading="lazy" alt="Garden ceremony inspiration with a flower-lined aisle"></figure>
+    </div>
+    <div class="landscape welcome">
+      <img data-art="lights" loading="lazy" alt="Reception lighting inspiration">
+      <div><h2>From the lawn<br>to the <i>stage</i></h2>
+      <p>Think about how your guests will move through the evening. Where will you greet the baraat? Where will your families gather for portraits? Start with a look around.</p>
+      <a class="link" href="venue-catalogue.html">Explore the catalogue</a></div>
+      <small>Illustrative photograph</small>
     </div>
     <div class="visit">
       <figure class="reveal">
@@ -69,27 +84,58 @@
         <details open name="venue"><summary>The lawn</summary><p>An open-air setting for the wedding procession, evening conversations and a meal with friends. Ask us how the space can work for your guest list.</p></details>
         <details name="venue"><summary>The indoor stage</summary><p>See the seating and stage in the venue photographs. On a visit, you can walk the route from the entrance and check sightlines from the seats.</p></details>
         <details name="venue"><summary>Planning a visit</summary><p>Send your preferred date and approximate guest count on WhatsApp. Ask about availability, timings and arrangements before you travel.</p><a class="link" data-chat="I’d like to arrange a visit. When can I come by?">Arrange a visit</a></details>
-        <button class="link" id="photos">View venue photographs</button>
+        <a class="link" href="venue-catalogue.html">View venue photographs</a>
       </div>
+    </div>
+    <div class="walk">
+      <figure class="reveal"><img src="assets/jashn/entrance.jpg" alt="Jashn Lawn entrance with chandeliers and a carpeted walkway" loading="lazy"><figcaption>The entrance at Jashn Lawns</figcaption></figure>
+      <div><h2>Walk in with <i>your family</i></h2>
+      <p>Bring someone from each side of the family. Walk from the gate to the lawn together, look at the indoor stage and decide where you would like everyone to sit.</p>
+      <a class="link" data-chat="We'd like to see the lawn and stage. When can we visit?">Arrange a visit</a></div>
     </div>
   </section>
   <section id="celebrations">
-    <div class="editorial">
-      <figure class="reveal"><img data-art="bouquet" loading="lazy" alt="Sunlight on a wedding bouquet"></figure>
-      <div><h2>Celebration<br><i>inspiration</i></h2><p>Flowers in the afternoon light, long tables for dinner and a canopy of lights as evening falls.</p>
-      <small>Stock photography for inspiration. These images do not show Jashn Lawns.</small></div>
-      <figure class="reveal"><img data-art="garden" loading="lazy" alt="Garden ceremony with flowers lining an aisle"></figure>
-    </div>
-    <div class="spread"><figure class="reveal"><img data-art="lights" loading="lazy" alt="Warm lights above a reception floor"></figure>
-    <figure class="reveal"><img data-art="table" loading="lazy" alt="Flowers and glassware along a wedding table"></figure></div>
+    <div class="chapter"><h2>Family <i>celebrations</i></h2>
+    <div><p>One afternoon with close friends or an evening with the whole family? These ideas can help you decide what to ask us about.</p>
+    <small>Stock photographs for inspiration, separate from our venue gallery.</small></div></div>
+    <article class="landscape" id="mehndi">
+      <img loading="lazy" data-art="mehndi" alt="Mehndi and marigold bracelets around a circle of flowers">
+      <div><h2>An afternoon<br>of <i>mehndi</i></h2>
+      <p>Picture a small circle of chairs for the first guests, with room for cousins and friends to pull up a seat as the afternoon goes on.</p>
+      <a class="link" data-chat="Can we discuss a mehndi gathering at the lawn?">Ask about a mehndi</a></div>
+    </article>
+    <article class="landscape" id="weddings">
+      <img loading="lazy" data-art="wedding" alt="Wedding couple holding hands">
+      <div><h2>The <i>wedding</i><br>day</h2>
+      <p>Tell us when the procession is due and which ceremonies you have in mind. We can talk through the order of events before you settle on a date.</p>
+      <a class="link" data-chat="Could we check a wedding date and discuss the ceremony timings?">Check a wedding date</a></div>
+    </article>
+    <article class="landscape" id="receptions">
+      <img loading="lazy" data-art="table" alt="Reception table with flowers and glassware">
+      <div><h2>An evening<br><i>reception</i></h2>
+      <p>Leave time for a few words with each guest, a photograph with old friends and a meal together. Share your guest count to discuss the layout.</p>
+      <a class="link" data-chat="I'd like to discuss a reception and guest seating.">Plan a reception</a></div>
+    </article>
+  </section>
+  <section id="traditions" class="walk">
+    <figure class="reveal"><img data-art="ceremony" alt="Hands holding flowers and leaves during a wedding ritual" loading="lazy"><figcaption>Illustrative wedding photography</figcaption></figure>
+    <div><h2>Your family's<br><i>traditions</i></h2>
+    <p>Every family has its own way of welcoming a new member. If you need a particular place for a ritual, a quiet moment with elders or a group portrait, bring it up when you visit.</p>
+    <a class="link" data-chat="Can we discuss the arrangements for our family's ceremonies?">Discuss your ceremony</a></div>
+  </section>
+  <section class="invitation">
+    <h2>Have a date <i>in mind?</i></h2>
+    <p>Share the occasion, your preferred date and an approximate guest count.</p>
+    <a class="enquire" data-chat="Could you check availability for our celebration? Our preferred date is ____ and we expect about ____ guests.">Enquire on WhatsApp</a>
+    <a href="venue-catalogue.html" class="link">Explore the venue</a>
   </section>
   <section id="location" tabindex="-1">
     <div><h2>Visit <i>Jashn Lawns</i></h2><address></address>
-    <a class="link" id="directions" target="_blank" rel="noopener">Get directions ↗</a></div>
+    <a class="link" id="directions" target="_blank" rel="noopener">Get directions</a></div>
     <iframe title="Jashn Lawn, Khargapur Road, Lucknow" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
   </section>
 </main>
-<footer><a class="brand" href="#top">Jashn Lawns</a><a id="phone"></a><a data-chat>WhatsApp ↗</a></footer>
+<footer></footer>
 <dialog id="gallery" aria-label="Jashn Lawns photographs">
   <form method="dialog"><button autofocus>Close ×</button></form>
   <figure><img alt=""><figcaption aria-live="polite"></figcaption></figure>
