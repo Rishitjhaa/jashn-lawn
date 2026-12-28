@@ -3,11 +3,11 @@
   const S = window.SITE, $ = (selector, root = document) => root.querySelector(selector);
   const gallery = ASSETS.gallery;
   const C = {
-    title: "Explore Our Venue",
-    intro: "Photographs of Jashn Lawns in Khargapur, Lucknow.",
+    title: "Wedding Inspiration",
+    intro: Object.values(gallery).every(p=>p.stock) ? 'These stock photographs illustrate wedding ideas and do not show Jashn Lawn.' : Object.values(gallery).some(p=>p.stock) ? 'Stock images illustrate styling ideas. Venue photographs are labelled Jashn Lawn.' : 'Photographs of Jashn Lawn, Lucknow.',
     groups: [
-      {id:"lawn", name:"The Lawn", desc:"From the entrance to the open-air seating and evening lights.", photos:[gallery.gateway,gallery.dining,gallery.walkway,gallery.welcome,gallery.towers,gallery.car]},
-      {id:"indoor", name:"Stage & Décor", desc:"The indoor stage, floral backdrops and details from family celebrations.", photos:[gallery.hall,gallery.stage,gallery.flowers,gallery.aisle,gallery.ganesh,gallery.swing,gallery.carriage]}
+      {id:"lawn", name:"The Lawn", desc:"From the entrance to the open-air seating and evening lights.", photos:[gallery.gateway,gallery.lawn,gallery.seats,gallery.dining,gallery.walkway,gallery.garden,gallery.couple,gallery.table]},
+      {id:"indoor", name:"Stage & Décor", desc:"Floral stages, reception lighting and details from family celebrations.", photos:[gallery.hall,gallery.stage,gallery.mandap,gallery.aisle,gallery.mehndi,gallery.wedding,gallery.ceremony,gallery.bouquet]}
     ]
   };
   var esc = function (t) { return String(t).replace(/[&<>"]/g, function (m) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m]; }); };
@@ -30,7 +30,7 @@
     return '<section class="cgrp" id="' + esc(g.id) + '" data-g="' + esc(g.id) + '"><div class="cgrp-h"><small>' + String(gi + 1).padStart(2, "0") + "</small><h2>" + esc(g.name) + "</h2><span>" + gridVisibleCount(g) + ' photographs</span></div>' + venueSummary(g) + '<div class="cgrid">' +
       g.photos.map(function (p, i) {
         var alt = p.alt || g.name + " \u2013 photo " + String(i + 1).padStart(2, "0");
-        return '<button type="button" class="ct" style="--i:' + (i % 3) + '" data-alt="' + esc(alt) + '" data-src="' + esc(p.src) + '" aria-label="View larger: ' + esc(alt) + '"><figure class="ph" data-ph="' + esc(p.src) + '"><img src="' + esc(p.src) + '" alt="' + esc(alt) + '" width="' + p.width + '" height="' + p.height + '" loading="lazy" decoding="async" onerror="this.remove()"></figure><span class="ct-n">' + String(i + 1).padStart(2, "0") + "</span></button>";
+        return '<button type="button" class="ct" style="--i:' + (i % 3) + '" data-alt="' + esc(alt) + '" data-src="' + esc(p.src) + '" aria-label="View larger: ' + esc(alt) + '"><figure class="ph" data-ph="' + esc(p.src) + '"><img src="' + esc(p.src) + '" alt="' + esc(alt) + '" width="' + p.width + '" height="' + p.height + '" loading="lazy" decoding="async" onerror="this.remove()"></figure><span class="ct-n">' + (p.stock ? "Inspiration" : "Jashn Lawn") + "</span></button>";
       }).join("") + "</div></section>";
   }).join("");
 

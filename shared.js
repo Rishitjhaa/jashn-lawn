@@ -12,9 +12,9 @@ footer.innerHTML = `
     <a data-chat>Enquire on WhatsApp</a>
     <a href="${SITE.directions}" target="_blank" rel="noopener">Google Maps</a>
   </div>
-  <a class="brand" href="./">Jashn Lawns</a>
+  <a class="brand" href="./">Jashn Lawn</a>
   <p>Khargapur Road &middot; Gomti Nagar &middot; Lucknow</p>
-  <div class="foot-base"><span>&copy; ${new Date().getFullYear()} Jashn Lawns</span><a href="#top">Back to top</a></div>`;
+  <div class="foot-base"><span>&copy; ${new Date().getFullYear()} Jashn Lawn</span><a href="#top">Back to top</a></div>`;
 document.querySelectorAll('[data-chat]').forEach(link => {
   const enquiry = link.dataset.chat || 'I would like to enquire about hosting an event at your venue.';
   link.href = 'https://wa.me/' + SITE.phone + '?text=' + encodeURIComponent('Hello ' + SITE.brand + ', ' + enquiry);

@@ -1,36 +1,39 @@
-// Keep dimensions and alt text in sync when replacing a file.
-// The last three values control saturation, brightness and contrast in CSS.
-function photo(file, width, height, group, title, alt, saturation, brightness, contrast) {
-  return { src: 'assets/jashn/' + file + '.png', width, height, group, title, alt,
-    grade: 'saturate(' + saturation + ') brightness(' + brightness + ') contrast(' + contrast + ')' };
-}
-window.ASSETS = {
-  logo: '',
-  editorial: {
-    mehndi:'assets/editorial/mehndi.jpg',
-    wedding:'assets/editorial/wedding.jpg',
-    ceremony:'assets/editorial/ceremony.jpg',
-    bouquet:'assets/editorial/bouquet.jpg',
-    table:'assets/editorial/table.jpg',
-    garden:'assets/editorial/garden.jpg',
-    lights:'assets/editorial/lights.jpg'
-  },
+// MEDIA SETTINGS - replace paths here. Keep the keys used by the layouts.
+// For a real photo use photo('assets/jashn/lawn.webp', 1600, 1000, 'The lawn', 'Describe the view', false).
+// The last argument defaults to true for stock. Use the actual pixel dimensions.
+const heroMedia = {
   video: 'assets/editorial/reception-wide.mp4',
   portraitVideo: 'assets/editorial/reception-portrait.mp4',
   poster: 'assets/editorial/candlelight.jpg',
-  gallery: {
-    gateway: photo('gateway',200,143,'Venue','The entrance','Illuminated Jashn Lawn sign above a red and gold entrance',.84,1.08,1.04),
-    stage: photo('gold-stage',200,143,'Décor','Florals in gold','White flowers and red circular frames around the wedding sofa',.8,.99,1.03),
-    dining: photo('dining',200,143,'Venue','Dinner on the lawn','Dining tables and gold chairs beside the lawn',.91,1.03,1.06),
-    hall: photo('hall',720,540,'Venue','The indoor stage','Pink drapes, a floral canopy and rows of chairs facing the indoor stage',.79,1.06,1.045),
-    welcome: photo('welcome',141,235,'Celebrations','A festive welcome','Guest on a flower-lined path under pink illuminated arches',.84,1,1.04),
-    towers: photo('towers',141,176,'Décor','Evening lights','Three tall light installations around flowers and lanterns',.82,.98,1.03),
-    swing: photo('bridal-swing',141,176,'Celebrations','Bridal portrait','Bride seated within a circular floral frame under a chandelier',.94,1.09,1.02),
-    ganesh: photo('ganesh',141,235,'Décor','A traditional welcome','Ganesha statue between red panels and hanging flowers',.86,1.06,1.03),
-    walkway: photo('walkway',141,101,'Venue','Canopied seating','White lounge chairs beneath pink and yellow fabric',.81,1,1.04),
-    aisle: photo('pink-aisle',141,101,'Décor','The ceremony aisle','Central aisle leading to a pink flower-covered stage',.88,1.04,1.03),
-    car: photo('vintage-car',141,101,'Celebrations','Wedding arrival','Wedding couple beside a red vintage convertible',.78,1.06,1.02),
-    carriage: photo('carriage',141,101,'Décor','Carriage in lights','Decorative carriage outlined in blue and green lights',.87,1.04,1.04),
-    flowers: photo('floral-stage',141,101,'Décor','A floral backdrop','Flower garlands hanging over a brightly lit green and gold stage',.76,.94,1.01)
-  }
+  stock: true
+};
+const galleryMedia = {
+  // Lawn and arrival
+  lawn: photo('assets/editorial/evening-lawn.jpg',960,1440,'An evening on the lawn','Lawn seating beneath a tree strung with warm lights'),
+  seats: photo('assets/editorial/lawn-seating.jpg',1440,960,'Open-air seating','White chairs set out for a garden ceremony'),
+  mandap: photo('assets/editorial/mandap.jpg',960,1440,'The mandap','A red floral mandap framed by a courtyard arch'),
+  dining: photo('assets/editorial/evening-table.jpg',960,1440,'Dinner under the lights','An outdoor table framed by flowers and warm evening lights'),
+  walkway: photo('assets/editorial/garden-arch.jpg',1080,1440,'A garden walkway','A path through a tunnel of white flowers and greenery'),
+  gateway: photo('assets/editorial/marigold-gate.jpg',960,1440,'A marigold welcome','Marigolds hanging over a pink carpet at a courtyard entrance'),
+  garden: photo('assets/editorial/garden.jpg',1200,1800,'A garden ceremony','Garden ceremony with a flower-lined aisle'),
+  couple: photo('assets/editorial/garden-couple.jpg',960,1440,'Garden portraits','Newlyweds walking across a lawn under flowering trees'),
+  table: photo('assets/editorial/table.jpg',1200,800,'At the table','Reception table with flowers and glassware'),
+  // Stage and celebrations
+  hall: photo('assets/editorial/wedding-stage.jpg',1440,1034,'A floral wedding stage','Wedding couple seated beneath chandeliers against a white floral backdrop'),
+  stage: photo('assets/editorial/lights.jpg',2000,1331,'An evening reception','Chandeliers beneath a canopy of lights and drapes'),
+  aisle: photo('assets/editorial/floral-aisle.jpg',960,1440,'A flower-lined aisle','White flowers and sweeping palm fronds framing a wedding aisle'),
+  mehndi: photo('assets/editorial/mehndi.jpg',1600,1067,'Mehndi','Mehndi and marigold bracelets around a circle of flowers'),
+  wedding: photo('assets/editorial/wedding.jpg',1600,1103,'Wedding day','Wedding couple holding hands'),
+  ceremony: photo('assets/editorial/ceremony.jpg',1600,1067,'Family traditions','Hands holding flowers and leaves during a wedding ritual'),
+  bouquet: photo('assets/editorial/bouquet.jpg',1200,800,'The bouquet','Sunlight falling on a wedding bouquet')
+};
+// End of media settings. The homepage, viewer and catalogue share the records above.
+function photo(src,width,height,title,alt,stock=true) {
+  return {src,width,height,title,alt,stock,grade:'saturate(.92)'};
+}
+window.ASSETS = {
+  logo: '',
+  ...heroMedia,
+  gallery: galleryMedia,
+  editorial: Object.fromEntries(Object.entries({...galleryMedia, lights:galleryMedia.stage}).map(([key,p])=>[key,p.src]))
 };

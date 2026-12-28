@@ -11,7 +11,7 @@ $('#call').href = 'tel:+' + phone;
 const schema = document.createElement('script');
 schema.type = 'application/ld+json';
 schema.textContent = JSON.stringify({
-  '@context':'https://schema.org', '@type':'EventVenue', name:brand, alternateName:'Jashn Lawn',
+  '@context':'https://schema.org', '@type':'EventVenue', name:brand,
   telephone:'+' + phone, hasMap:directions,
   address:{'@type':'PostalAddress',streetAddress:street,addressLocality:'Lucknow',addressRegion:'Uttar Pradesh',postalCode:'226010',addressCountry:'IN'}
 });
@@ -34,6 +34,7 @@ drawer.onclick = event => {
   if (event.target === drawer || event.target.closest('button, a')) drawer.close();
 };
 const video = $('video'), motion = $('#motion');
+$('.footage').hidden = !ASSETS.stock;
 video.poster = ASSETS.poster;
 video.muted = true;
 const portrait = matchMedia('(max-aspect-ratio: 3/4)');
@@ -79,7 +80,16 @@ const reveal = new IntersectionObserver(entries => {
   }
 },{threshold:.08});
 all('.reveal').forEach(el => reveal.observe(el));
-all('[data-art]').forEach(img => img.src = ASSETS.editorial[img.dataset.art]);
+all('[data-art]').forEach(img=>{
+  const p = ASSETS.gallery[img.dataset.art==='lights'?'stage':img.dataset.art];
+  img.src = p.src;
+  if (img.alt) img.alt = p.alt;
+});
+const stockKeys = keys=>keys.some(key=>ASSETS.gallery[key].stock);
+$('.editorial small').hidden = !stockKeys(['garden','bouquet']);
+$('.welcome small').hidden = !stockKeys(['stage','garden','wedding','table']);
+$('#traditions figcaption').hidden = !ASSETS.gallery.ceremony.stock;
+$('.chapter-note small').textContent = stockKeys(['table','garden','wedding','bouquet','ceremony','stage','mehndi']) ? 'Illustrative stock photography' : 'Jashn Lawn';
 
 const venueShow = $('.venue-show'), options = $('.venue-options');
 const topics = [...all('.visit details')];
@@ -96,11 +106,15 @@ function choose(index) {
   button.className = 'venue-slide';
   button.setAttribute('aria-label','Enlarge ' + p.title);
   const img = new Image(p.width,p.height);
+  img.loading = previous ? 'eager' : 'lazy';
   img.src = p.src;
   img.alt = p.alt;
   img.style.filter = p.grade;
   const caption = document.createElement('span');
   caption.textContent = p.title;
+  const credit = document.createElement('small');
+  credit.textContent = p.stock ? 'Illustrative stock photograph' : 'Jashn Lawn, Lucknow';
+  caption.append(credit);
   button.append(img,caption);
   venueShow.replaceChildren(...(previous ? [previous] : []),button);
   if (previous) {
@@ -124,6 +138,7 @@ venuePhotos.forEach(({photo},i)=>{
   const button = document.createElement('button');
   button.setAttribute('aria-label',photo.title);
   const img = new Image(photo.width,photo.height);
+  img.loading = 'lazy';
   img.src = photo.src;
   img.alt = '';
   img.style.filter = photo.grade;

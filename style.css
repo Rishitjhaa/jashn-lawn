@@ -242,7 +242,7 @@ header .enquire:hover,.invitation .enquire:hover{background:var(--rule);color:va
 .welcome small{position:absolute;bottom:20px;right:4vw}
 
 /* A pinned photo sequence with the regular two-column layout as its fallback. */
-.stage-story.is-staged{--bar:68px;height:calc(270svh - var(--bar))}
+.stage-story.is-staged{--bar:68px;height:calc(300svh - var(--bar))}
 .is-staged .landscape.welcome{
   position:sticky;top:var(--bar);height:calc(100svh - var(--bar));min-height:0;
   display:grid;grid-template-columns:1fr;place-items:center;padding:0;
@@ -272,12 +272,10 @@ header .enquire:hover,.invitation .enquire:hover{background:var(--rule);color:va
 .is-staged .stage-end a{justify-self:center;color:var(--ink);margin-top:clamp(16px,4svh,44px)}
 .is-staged .welcome small{color:white;text-shadow:0 1px 5px #000;pointer-events:none}
 @media(max-width:700px){
-  .stage-story.is-staged{--bar:64px;height:calc(235svh - var(--bar))}
+  .stage-story.is-staged{--bar:64px;height:calc(300svh - var(--bar))}
   .is-staged .stage-intro h2{font-size:clamp(42px,12vw,68px)}
 }
-@media(min-width:961px) and (min-height:700px) and (prefers-reduced-motion:no-preference){
- #celebrations article{position:sticky;top:68px;min-height:calc(100svh - 68px)}
-}
+
 .invitation{text-align:center;border:1px solid var(--rule);margin:5vw 5vw 0;padding:7vw 6vw}
 .invitation p{margin-inline:auto}
 .invitation .enquire,.invitation .link{display:block;width:fit-content;margin:20px auto 0}
@@ -413,3 +411,76 @@ img[role=button]{cursor:zoom-in}
  .visit details p{margin-bottom:4px}
  .venue-options{margin-top:8px}
 }
+
+/* Subtle depth follows scroll without overriding touch or wheel behaviour. */
+@media(prefers-reduced-motion:no-preference){
+  .editorial figure img,#traditions figure img,.venue-slide img,.invitation img{
+    scale:1.08;translate:0 calc(var(--flow,0) * 6%);
+  }
+  .editorial figure:last-child img{translate:0 calc(var(--flow,0) * -6%)}
+  #location>div,.invitation>div,footer .brand,#traditions>div{
+    translate:0 calc(var(--flow,0) * -26px);
+  }
+  #celebrations article{
+    position:sticky;top:min(68px,calc(100svh - var(--card-height,0px)));
+    min-height:calc(100svh - 68px);overflow:clip;
+  }
+  #celebrations article img{scale:1.065;translate:0 calc(var(--flow,0) * 5%)}
+  #celebrations article>div{translate:0 calc(var(--flow,0) * -32px)}
+}
+.chapter-note .strip-tools{display:flex;align-items:center;gap:20px;flex:none}
+#step-pause{font:italic 19px var(--serif);padding:10px 0}
+#step-pause[hidden]{display:none}
+.venue-slide small{font:12px/1.4 Arial,sans-serif;color:inherit;display:block;margin:8px 0 0}
+@media(max-width:700px){
+  .editorial h2,.visit h2,.chapter h2,.landscape h2,#traditions h2,.invitation h2,#location h2,.is-staged .stage-intro h2{
+    font-size:clamp(34px,9.5vw,46px);line-height:1.04;text-wrap:balance
+  }
+  #venue .editorial p,.chapter p,.landscape p,#traditions p,.invitation p,.visit details p,#location address{
+    font-size:clamp(18px,4.65vw,21px);line-height:1.42;margin:16px auto;max-width:34ch;text-wrap:pretty
+  }
+  .visit h2,.visit>div,.chapter-copy,.landscape,#traditions,#location{text-align:center}
+  .visit summary{justify-content:center;font-size:23px}
+  .visit summary:before{display:none}
+  .visit details[open] summary{font-style:italic}
+  .visit details:not([open]) summary{color:var(--mute)}
+  .visit .link,.landscape .link,#traditions .link,.invitation .link,#location .link{font-size:20px}
+  #celebrations article.landscape{padding-bottom:36px}
+  #celebrations article.landscape>div{width:auto;margin:0;padding:0 7vw}
+  #celebrations article img{height:clamp(190px,49svh,480px);aspect-ratio:auto;mask-image:linear-gradient(black 64%,transparent)}
+  #celebrations article h2 br{display:none}
+  #celebrations article h2 i{margin-inline:.14em}
+  .chapter{padding-top:60px}
+  .chapter-note{flex-direction:column;text-align:center;gap:0;padding-top:14px}
+  .chapter-note small{max-width:32ch}
+  #step-pause,#step-next{font-size:18px}
+  .is-staged .stage-thought p,.is-staged .stage-end p{font-size:clamp(24px,6.6vw,32px);line-height:1.2;max-width:23ch}
+  .title .hero-actions{font-size:20px}
+  .title>div:not(.hero-actions){font-size:21px}
+  footer .brand{font-size:clamp(36px,10vw,48px)}
+}
+@media(max-width:700px) and (prefers-reduced-motion:no-preference){
+  #celebrations article{top:min(64px,calc(100svh - var(--card-height,0px)));min-height:calc(100svh - 64px)}
+}
+
+.typed-letter{animation:type-in 75ms ease-out backwards}
+@keyframes type-in{from{opacity:0}to{opacity:1}}
+.invitation{display:grid;grid-template-columns:1fr 1.12fr;gap:6vw;align-items:center;padding:4vw}
+.invitation figure{aspect-ratio:1.2}
+.invitation img{object-position:50% 61%}
+.invitation h2{text-wrap:balance}
+.invitation p{margin-inline:auto}
+@media(max-width:960px){
+ .invitation{gap:4vw}
+ .invitation figure{aspect-ratio:4/5}
+}
+@media(max-width:700px){
+ .invitation{grid-template-columns:1fr;gap:30px;padding:14px 14px 36px}
+ .invitation figure{aspect-ratio:1.32}
+ .invitation>div{padding-inline:6px}
+ .invitation .enquire{font-size:18px}
+ .invitation h2{font-size:clamp(32px,9vw,43px)}
+ .title h1{font-size:min(15.2vw,90px,16svh);line-height:.98}
+ .title .hero-actions{gap:20px}
+}
+@media(prefers-reduced-motion:reduce){.typed-letter{animation:none}}

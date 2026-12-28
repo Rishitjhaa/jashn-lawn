@@ -1,5 +1,5 @@
 window.SITE = {
-  brand: 'Jashn Lawns',
+  brand: 'Jashn Lawn',
   phone: '919307837006',
   displayPhone: '+91 93078 37006',
   street: 'Khargapur Road, Kaushalpuri, behind Green Palm Lawn, Khargapur, Gomti Nagar',

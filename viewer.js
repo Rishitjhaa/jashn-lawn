@@ -1,9 +1,5 @@
 (() => {
   const photos = Object.values(ASSETS.gallery);
-  const editorial = Object.entries(ASSETS.editorial).map(([name,src])=>{
-    const alt = document.querySelector('[data-art="'+name+'"]:not([alt=""])')?.alt;
-    return {src,alt,title:'Illustrative photography · '+alt};
-  });
   const dialog = document.createElement('dialog');
   dialog.className = 'viewer';
   dialog.setAttribute('aria-label','Photo viewer');
@@ -39,7 +35,7 @@
     image.style.filter = p.grade || '';
     image.style.width = Math.min(1600,(p.width||1000)*2.5)+'px';
     image.onload = fit;
-    dialog.querySelector('span').textContent = p.title+' · '+(index+1)+' / '+list.length;
+    dialog.querySelector('span').textContent = (p.stock?'Stock photo / ':'')+p.title+' · '+(index+1)+' / '+list.length;
     x = y = 0;
     scale = 1;
     paint();
@@ -57,7 +53,7 @@
     if (!target) return;
     const src = target.getAttribute('src');
     list = target.closest('.ct') ? [...document.querySelectorAll('.cgrp:not([hidden]) .ct img')].map(img=>photos.find(p=>p.src===img.getAttribute('src'))) :
-      photos.some(p=>p.src===src) ? photos : editorial;
+      photos;
     const n = list.findIndex(p=>p.src===src);
     if (n<0) return;
     dialog.showModal();
