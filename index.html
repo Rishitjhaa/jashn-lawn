@@ -11,11 +11,12 @@
 <meta property="og:type" content="website">
 <link rel="icon" href="favicon.svg">
 <link rel="preload" as="font" href="assets/fonts/cormorant.woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=serif2">
+<link rel="stylesheet" href="style.css?v=steps1">
 <script defer src="config.js?v=serif2"></script>
 <script defer src="assets-config.js?v=serif2"></script>
 <script defer src="shared.js?v=serif2"></script>
 <script defer src="main.js?v=serif2"></script>
+<script defer src="motion.js?v=steps1"></script>
 </head>
 <body id="top">
 <a class="skip" href="#venue">Skip to venue</a>
@@ -87,17 +88,19 @@
         <a class="link" href="venue-catalogue.html">View venue photographs</a>
       </div>
     </div>
-    <div class="walk">
-      <figure class="reveal"><img src="assets/jashn/entrance.jpg" alt="Jashn Lawn entrance with chandeliers and a carpeted walkway" loading="lazy"><figcaption>The entrance at Jashn Lawns</figcaption></figure>
-      <div><h2>Walk in with <i>your family</i></h2>
-      <p>Bring someone from each side of the family. Walk from the gate to the lawn together, look at the indoor stage and decide where you would like everyone to sit.</p>
-      <a class="link" data-chat="We'd like to see the lawn and stage. When can we visit?">Arrange a visit</a></div>
-    </div>
   </section>
   <section id="celebrations">
-    <div class="chapter"><h2>Family <i>celebrations</i></h2>
-    <div><p>One afternoon with close friends or an evening with the whole family? These ideas can help you decide what to ask us about.</p>
-    <small>Stock photographs for inspiration, separate from our venue gallery.</small></div></div>
+    <div class="chapter">
+      <div class="chapter-copy">
+        <h2>Family<br><i>celebrations</i></h2>
+        <p>One afternoon with close friends or an evening with the whole family?</p>
+      </div>
+      <div class="steps" aria-hidden="true"></div>
+      <div class="chapter-note">
+        <small>Stock photographs for inspiration, separate from our venue gallery.</small>
+        <button type="button" id="steps-pause" hidden>Pause motion</button>
+      </div>
+    </div>
     <article class="landscape" id="mehndi">
       <img loading="lazy" data-art="mehndi" alt="Mehndi and marigold bracelets around a circle of flowers">
       <div><h2>An afternoon<br>of <i>mehndi</i></h2>
@@ -117,7 +120,7 @@
       <a class="link" data-chat="I'd like to discuss a reception and guest seating.">Plan a reception</a></div>
     </article>
   </section>
-  <section id="traditions" class="walk">
+  <section id="traditions">
     <figure class="reveal"><img data-art="ceremony" alt="Hands holding flowers and leaves during a wedding ritual" loading="lazy"><figcaption>Illustrative wedding photography</figcaption></figure>
     <div><h2>Your family's<br><i>traditions</i></h2>
     <p>Every family has its own way of welcoming a new member. If you need a particular place for a ritual, a quiet moment with elders or a group portrait, bring it up when you visit.</p>
