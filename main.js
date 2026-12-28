@@ -10,9 +10,9 @@ all('[data-chat]').forEach(link => {
   link.rel = 'noopener';
 });
 $('address').textContent = street + ', ' + city;
-$('#directions').href = directions;
+$('#map-link').href = $('#directions').href = directions;
 $('iframe').src = embed;
-$('#phone').href = 'tel:+' + phone;
+$('#call').href = $('#phone').href = 'tel:+' + phone;
 $('#phone').textContent = displayPhone;
 const schema = document.createElement('script');
 schema.type = 'application/ld+json';
@@ -29,23 +29,16 @@ if (ASSETS.logo) all('.brand').forEach(link => {
   logo.onload = () => link.replaceChildren(logo);
   logo.src = ASSETS.logo;
 });
-const header = $('header'), menu = $('#menu');
-function toggle(open) {
-  header.classList.toggle('open',open);
-  menu.setAttribute('aria-expanded',String(open));
-  menu.textContent = open ? 'Close' : 'Menu';
-}
-menu.onclick = () => toggle(!header.classList.contains('open'));
-document.addEventListener('click', event => {
-  if (event.target !== menu) toggle(false);
-});
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && header.classList.contains('open')) {
-    toggle(false);
-    menu.focus();
-  }
-});
-header.onfocusout = e => { if (!header.contains(e.relatedTarget)) toggle(false); };
+const header = $('header'), menu = $('#menu'), drawer = $('#drawer');
+menu.onclick = () => {
+  drawer.showModal();
+  menu.setAttribute('aria-expanded','true');
+  $('.sheet-content').scrollTop = 0;
+};
+drawer.onclose = () => menu.setAttribute('aria-expanded',String(drawer.open));
+drawer.onclick = event => {
+  if (event.target === drawer || event.target.closest('button, a')) drawer.close();
+};
 const video = $('video'), motion = $('#motion');
 video.poster = ASSETS.poster;
 video.muted = true;
@@ -103,7 +96,7 @@ all('.reveal').forEach(el => reveal.observe(el));
 all('[data-art]').forEach(img => img.src = ASSETS.editorial[img.dataset.art]);
 
 const photos = Object.values(ASSETS.gallery);
-const dialog = $('dialog');
+const dialog = $('#gallery');
 function display(img, photo) {
   img.alt = photo.alt;
   img.src = photo.src;
@@ -114,9 +107,9 @@ let current = 0;
 function show(n) {
   current = (n + photos.length) % photos.length;
   const photo = photos[current];
-  display($('dialog img'),photo);
-  $('dialog img').style.maxWidth = Math.min(850,photo.width * 2) + 'px';
-  $('dialog figcaption').textContent = photo.title;
+  display($('#gallery img'),photo);
+  $('#gallery img').style.maxWidth = Math.min(850,photo.width * 2) + 'px';
+  $('#gallery figcaption').textContent = photo.title;
 }
 $('.photo').onclick = $('#photos').onclick = () => {
   show(photos.indexOf(ASSETS.gallery.hall));
