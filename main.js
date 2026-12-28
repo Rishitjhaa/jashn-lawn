@@ -82,12 +82,16 @@ all('.reveal').forEach(el => reveal.observe(el));
 all('[data-art]').forEach(img => img.src = ASSETS.editorial[img.dataset.art]);
 
 const venueShow = $('.venue-show'), options = $('.venue-options');
-const venuePhotos = ['hall','gateway','dining','stage','walkway'].map(key => ASSETS.gallery[key]);
-let selected = -1, interacted = false;
+const topics = [...all('.visit details')];
+const venuePhotos = topics.flatMap(topic=>topic.dataset.photos.split(' ').map(key=>({
+  topic, photo:ASSETS.gallery[key]
+})));
+let selected = -1;
 function choose(index) {
   if (index === selected) return;
   const previous = venueShow.lastElementChild;
-  const p = venuePhotos[index];
+  const {topic, photo:p} = venuePhotos[index];
+  topics.forEach(item=>item.open = item===topic);
   const button = document.createElement('button');
   button.className = 'venue-slide';
   button.setAttribute('aria-label','Enlarge ' + p.title);
@@ -103,17 +107,20 @@ function choose(index) {
     previous.inert = true;
     previous.setAttribute('aria-hidden','true');
     if (!reduced.matches) {
-      const anim = button.animate([
-        {clipPath:'inset(50% 50% round 14px)'},
-        {clipPath:'inset(0% 0% round 0px)'}
-      ],{duration:740,easing:'cubic-bezier(.65,0,.22,1)'});
+      const anim = previous.animate([
+        {clipPath:'polygon(0 0,100% 0,100% 100%,0 100%)'},
+        {clipPath:'polygon(0 0,75% 25%,100% 100%,0 100%)',offset:.4},
+        {clipPath:'polygon(0 0,18% 82%,100% 100%,0 100%)'},
+        {clipPath:'polygon(0 0,0 100%,100% 100%,0 100%)'}
+      ],{duration:750,easing:'cubic-bezier(.65,0,.23,1)'});
+      previous.style.zIndex = '1';
       anim.onfinish = () => previous.remove();
     } else previous.remove();
   }
   selected = index;
   [...options.children].forEach((item,i)=>item.setAttribute('aria-pressed',String(i===index)));
 }
-venuePhotos.forEach((photo,i)=>{
+venuePhotos.forEach(({photo},i)=>{
   const button = document.createElement('button');
   button.setAttribute('aria-label',photo.title);
   const img = new Image(photo.width,photo.height);
@@ -122,18 +129,20 @@ venuePhotos.forEach((photo,i)=>{
   img.style.filter = photo.grade;
   button.append(img);
   button.onclick = () => {
-    interacted = true;
     if (selected === i) venueShow.lastElementChild.click();
     else choose(i);
   };
   options.append(button);
 });
+topics.forEach(topic=>{
+  topic.querySelector('summary').onclick = event=>{
+    event.preventDefault();
+    const first = venuePhotos.findIndex(entry=>entry.topic===topic);
+    choose(first);
+    const frame = venueShow.getBoundingClientRect();
+    if (frame.bottom < Math.min(220,innerHeight*.35)) {
+      venueShow.scrollIntoView({block:'center',behavior:reduced.matches?'instant':'smooth'});
+    }
+  };
+});
 choose(0);
-venueShow.addEventListener('pointerdown',()=>interacted=true);
-new IntersectionObserver(([entry],observer)=>{
-  if (!entry.isIntersecting) return;
-  observer.disconnect();
-  setTimeout(()=>{
-    if (!interacted && !reduced.matches && !document.querySelector('dialog[open]') && !venueShow.matches(':focus-within')) choose(1);
-  },1500);
-},{threshold:.35}).observe(venueShow);

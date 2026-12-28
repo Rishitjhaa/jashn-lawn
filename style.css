@@ -130,8 +130,8 @@ figcaption,small{display:block;font-size:13px;line-height:1.65;color:var(--mute)
 details{border-top:1px solid var(--rule);padding:12px 0}
 summary{list-style:none;font:clamp(24px,2vw,34px)/1.4 var(--serif);cursor:pointer}
 summary::-webkit-details-marker{display:none}
-summary:after{content:"+";float:right;color:var(--mute)}
-details[open] summary:after{content:"−"}
+
+
 details p{max-width:31em;font-size:15px;color:var(--mute);margin:12px 0;animation:enter .5s var(--ease)}
 #photos{margin-top:18px}
 .editorial{display:grid;grid-template-columns:1fr 1.25fr .9fr;gap:5vw;width:90%;margin:auto;text-align:center;align-items:center}
@@ -340,7 +340,7 @@ footer p{font:italic clamp(18px,1.65vw,26px) var(--serif)}
 .venue-show{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--ink)}
 .venue-slide{position:absolute;inset:0;width:100%;height:100%;cursor:zoom-in}
 .venue-slide span{position:absolute;inset:auto 0 0;text-align:left;padding:17% 6% 5%;font:clamp(28px,3.4vw,60px)/1 var(--serif);color:white;background:linear-gradient(transparent,#190f08dc)}
-.venue-options{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(5px,.8vw,14px);margin-top:14px;padding:3px}
+.venue-options{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(5px,.8vw,14px);margin-top:14px;padding:3px}
 .venue-options button{aspect-ratio:1.25;min-width:0;min-height:44px;opacity:.72;overflow:hidden}
 .venue-options button[aria-pressed=true],.venue-options button:hover{outline:1px solid;outline-offset:2px;opacity:1}
 img[role=button]{cursor:zoom-in}
@@ -362,4 +362,54 @@ img[role=button]{cursor:zoom-in}
  .viewer{font-size:18px}
  .viewer span{font-size:12px}
  .viewer .tools,.viewer .browse{padding-block:3px}
+}
+
+/* The incoming paper panel slides over the receding hero. */
+#venue{position:relative;background:var(--paper)}
+@media(prefers-reduced-motion:no-preference){
+  .hero-track{height:200vh;height:200dvh;margin-bottom:-100vh;margin-bottom:-100dvh;background:#211c18}
+  .hero-track .hero{position:sticky;top:0}
+  .hero:before{content:"";position:absolute;inset:0;pointer-events:none;background:#201811;opacity:var(--shade,0);z-index:1}
+  #venue{box-shadow:0 -18px 44px #241a101a}
+  .visit details[open] p{animation:panel-lift .55s var(--ease)}
+  .venue-slide span{animation:panel-lift .65s var(--ease)}
+  .folio-in{animation:panel-lift .85s var(--ease) both}
+  .fold-in{animation:corner-open 1s var(--ease) both}
+  ::view-transition-old(root){animation:folio-out .75s cubic-bezier(.65,0,.22,1) both}
+  ::view-transition-new(root){animation:folio-in .75s cubic-bezier(.65,0,.22,1) both}
+  ::view-transition-image-pair(root){background:#241e19}
+}
+@keyframes folio-out{
+  to{transform:translateX(-36%) scale(.82) rotate(-6deg);filter:brightness(.42)}
+}
+@keyframes folio-in{
+  from{transform:translateX(105%) scale(.78) rotate(3deg)}
+  72%{transform:translateX(0) scale(.94)}
+}
+@keyframes panel-lift{
+  from{opacity:0;transform:translateY(30px)}
+}
+@keyframes corner-open{
+  from{clip-path:polygon(0 0,100% 0,100% 100%,100% 0)}
+  55%{clip-path:polygon(0 0,100% 0,100% 100%,27% 73%)}
+  to{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+}
+.visit{align-items:flex-start}
+.visit figure{margin-top:0}
+.visit summary{display:flex;align-items:center;gap:16px;color:var(--mute)}
+.visit summary:before{content:"";height:1px;width:14px;background:currentColor;transition:width .45s var(--ease)}
+.visit details[open] summary{color:var(--ink);font-style:italic}
+.visit details[open] summary:before{width:40px}
+.visit details[open]{border-color:var(--ink)}
+.visit details p{font:clamp(19px,1.5vw,26px)/1.4 var(--serif);max-width:35ch}
+.visit details:last-of-type{border-bottom:1px solid var(--rule);margin-bottom:24px}
+.venue-options button{transition:opacity .3s}
+.venue-options button[aria-pressed=true]{outline:1px solid var(--ink)}
+.venue-slide[inert]{pointer-events:none}
+@media(max-width:700px){
+ .visit figure{margin-bottom:24px}
+ .visit h2{margin-bottom:14px}
+ .visit details{padding:9px 0}
+ .visit details p{margin-bottom:4px}
+ .venue-options{margin-top:8px}
 }

@@ -1,6 +1,46 @@
 (() => {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
+  const hero = document.querySelector('.hero');
+  if (hero) {
+    let pending = false;
+    function paintHero() {
+      pending = false;
+      if (reduced.matches) {
+        hero.style.removeProperty('transform');
+        hero.style.removeProperty('--shade');
+        return;
+      }
+      const t = Math.max(0,Math.min(1,scrollY / hero.offsetHeight));
+      const depth = 1-Math.pow(1-t,2);
+      hero.style.transform = t ? 'scale('+(1-.14*depth)+')' : '';
+      hero.style.setProperty('--shade',depth*.66);
+    }
+    function queueHero() {
+      if (pending) return;
+      pending = true;
+      requestAnimationFrame(paintHero);
+    }
+    new IntersectionObserver(([entry])=>{
+      if (entry.isIntersecting) window.addEventListener('scroll',queueHero,{passive:true});
+      else window.removeEventListener('scroll',queueHero);
+      queueHero();
+    }).observe(hero.parentElement);
+    window.addEventListener('resize',queueHero);
+    reduced.addEventListener('change',queueHero);
+    paintHero();
+  }
+
+  const panels = new IntersectionObserver(entries=>{
+    for (const {target,isIntersecting} of entries) {
+      if (!isIntersecting) continue;
+      panels.unobserve(target);
+      if (!reduced.matches) target.classList.add(target.matches('img')?'fold-in':'folio-in');
+    }
+  },{threshold:.08});
+  document.querySelectorAll('article.landscape img, .chapter, .invitation, #location, footer, .cgrp-h, .ct img')
+    .forEach(el=>panels.observe(el));
+
   // Use the browser's actual line breaks, including italic runs and explicit breaks.
   function liftLines(block) {
     const original = [...block.childNodes];

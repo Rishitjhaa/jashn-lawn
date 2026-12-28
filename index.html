@@ -11,12 +11,13 @@
 <meta property="og:type" content="website">
 <link rel="icon" href="favicon.svg">
 <link rel="preload" as="font" href="assets/fonts/cormorant.woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=photos2">
+<style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
+<link rel="stylesheet" href="style.css?v=folio1">
 <script defer src="config.js?v=serif2"></script>
 <script defer src="assets-config.js?v=serif2"></script>
 <script defer src="shared.js?v=serif2"></script>
-<script defer src="main.js?v=photos2"></script>
-<script defer src="motion.js?v=photos2"></script>
+<script defer src="main.js?v=folio1"></script>
+<script defer src="motion.js?v=folio1"></script>
 </head>
 <body id="top">
 <a class="skip" href="#venue">Skip to venue</a>
@@ -49,6 +50,7 @@
   </div>
 </dialog>
 <main>
+  <div class="hero-track">
   <section class="hero" aria-label="Jashn Lawns">
     <video muted playsinline loop autoplay preload="none" aria-hidden="true"></video>
     <div class="title">
@@ -59,6 +61,7 @@
     </div>
     <small class="footage">Illustrative stock footage</small>
   </section>
+  </div>
   <section id="venue">
     <div class="editorial">
       <figure class="reveal"><img data-art="bouquet" loading="lazy" alt="Sunlight falling on a wedding bouquet"></figure>
@@ -86,16 +89,16 @@
         <small>Illustrative photography</small>
       </div>
     </div>
-    <div class="visit">
+    <div class="visit" id="venue-tour">
       <figure class="reveal">
         <div class="venue-show" aria-live="polite"></div>
         <div class="venue-options" aria-label="Choose a venue photograph" role="group"></div>
       </figure>
       <div>
-        <h2>The venue</h2>
-        <details open name="venue"><summary>The lawn</summary><p>An open-air setting for the wedding procession, evening conversations and a meal with friends. Ask us how the space can work for your guest list.</p></details>
-        <details name="venue"><summary>The indoor stage</summary><p>See the seating and stage in the venue photographs. On a visit, you can walk the route from the entrance and check sightlines from the seats.</p></details>
-        <details name="venue"><summary>Planning a visit</summary><p>Send your preferred date and approximate guest count on WhatsApp. Ask about availability, timings and arrangements before you travel.</p><a class="link" data-chat="I’d like to arrange a visit. When can I come by?">Arrange a visit</a></details>
+        <h2>The <i>venue</i></h2>
+        <details open name="venue" data-photos="dining walkway"><summary>The lawn</summary><p>Follow the baraat onto the lawn, then gather for dinner under the lights.</p></details>
+        <details name="venue" data-photos="hall stage aisle"><summary>The indoor stage</summary><p>Rows of seats face the indoor stage. See how the floral canopy frames the couple and where the family can gather for portraits.</p></details>
+        <details name="venue" data-photos="gateway"><summary>Planning a visit</summary><p>Look for the illuminated Jashn Lawn sign on Khargapur Road, behind Green Palm Lawn. Send your date and guest count to arrange a walkthrough.</p><a class="link" data-chat="I’d like to arrange a visit. When can I come by?">Arrange a visit</a></details>
         <a class="link" href="venue-catalogue.html">View venue photographs</a>
       </div>
     </div>

@@ -42,7 +42,8 @@
     if (!secs.some(function (s) { return s.dataset.g === f; })) f = "all";
     secs.forEach(function (s) { var show = f === "all" || s.dataset.g === f; s.hidden = !show; });
     fbs.forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.f === f); });
-    history.replaceState(null, "", f === "all" ? location.pathname + location.search : "#" + f); observe();
+    if (scroll) history.replaceState(null, "", f === "all" ? location.pathname + location.search : "#" + f);
+    observe();
     if (scroll) { var t = $("#cSections").getBoundingClientRect().top + scrollY - (document.querySelector(".chdr").offsetHeight + document.querySelector(".cfilter").offsetHeight); if (scrollY > t) scrollTo({ top: Math.max(0, t), behavior: still ? "auto" : "smooth" }); }
   };
   $("#cFilter").addEventListener("click", function (e) { var b = e.target.closest("[data-f]"); if (b) apply(b.dataset.f, true); });
