@@ -1,0 +1,10 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "jashn-lawns-preview-o3pcabvc",
+  "compatibility_date": "2026-11-13",
+  "assets": {
+    "directory": "."
+  },
+  "workers_dev": true,
+  "preview_urls": false
+}
