@@ -1,48 +1,84 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en-IN">
 <head>
 <meta charset="utf-8">
-<link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jashn Lawns | Luxury Wedding Venue in Lucknow</title>
-<meta name="description" content="Jashn Lawns – an event venue for weddings and celebrations in Lucknow, Uttar Pradesh.">
-<meta name="theme-color" content="#102d27">
+<title>Jashn Lawns | Wedding &amp; Event Venue in Lucknow</title>
+<meta name="description" content="Visit Jashn Lawns on Khargapur Road, Gomti Nagar, Lucknow. Explore the lawn and indoor stage and enquire about dates for a wedding or gathering.">
+<meta name="theme-color" content="#f6f2e9">
+<meta property="og:title" content="Jashn Lawns · Lucknow">
+<meta property="og:description" content="A lawn for weddings and family gatherings in Gomti Nagar. Find us on Khargapur Road and plan a visit.">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Jashn Lawns">
-<meta property="og:locale" content="en_IN">
-<meta property="og:title" content="Jashn Lawns | Luxury Wedding Venue in Lucknow">
-<meta property="og:description" content="Jashn Lawns – an event venue for weddings and celebrations in Lucknow, Uttar Pradesh.">
-<meta name="twitter:card" content="summary_large_image">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.svg">
+<link rel="preload" as="font" href="assets/fonts/cormorant.woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<script defer src="config.js"></script>
+<script defer src="assets-config.js"></script>
+<script defer src="main.js"></script>
 </head>
-<body>
-<noscript><p style="padding:24px;text-align:center;font-family:sans-serif">Jashn Lawns needs JavaScript to display this page. Please enable it, or contact us directly.</p></noscript>
-<header class="hdr" id="hdr">
-  <nav class="nav" aria-label="Main"><button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button><ul id="navL"></ul></nav>
-  <a href="#top" class="logo" id="logo"></a>
-  <div class="hdr-actions">
-    <a class="hdr-cta" href="venue-catalogue.html">Explore</a>
-    <a class="hdr-cta" id="hdrCta" target="_blank" rel="noopener">WhatsApp</a>
-  </div>
+<body id="top">
+<a class="skip" href="#venue">Skip to venue</a>
+<button class="skip" id="motion">Pause background video</button>
+<header>
+  <button id="menu" aria-expanded="false" aria-controls="links">Menu</button>
+  <nav id="links" aria-label="Main">
+    <a href="#venue">The venue</a>
+    <a href="#celebrations">Celebrations</a>
+    <a href="#location">Location</a>
+  </nav>
+  <a class="brand" href="#top">Jashn Lawns</a>
+  <a class="enquire" data-chat>Enquire <span aria-hidden="true">↗</span></a>
 </header>
-<main id="top">
-  <section class="hero" id="hero"></section>
-  <section class="sec" id="location" tabindex="-1"></section>
-  <section class="intro sec reveal" id="intro"></section>
-  <section class="sec" id="venue"></section>
-  <section class="sec" id="celebrate"></section>
-  <section class="statement reveal" id="statement"></section>
-  <section class="sec" id="gallery"></section>
-  <section class="sec" id="reviews"></section>
+<main>
+  <section class="hero" aria-label="Jashn Lawns entrance">
+    <video muted playsinline loop autoplay preload="none" aria-hidden="true"></video>
+    <div class="title">
+      <p>Khargapur, Lucknow</p>
+      <h1>Jashn Lawns</h1>
+      <div>Weddings &amp; family gatherings</div>
+      <a class="link" data-chat>Enquire on WhatsApp</a>
+    </div>
+  </section>
+  <section id="venue">
+    <div class="intro">
+      <h2>A place for <i>both families</i></h2>
+      <p>On Khargapur Road in Gomti Nagar, Jashn Lawns brings the wedding party together in one place. Welcome guests on the lawn and gather by the indoor stage for family photographs.</p>
+    </div>
+    <div class="visit">
+      <figure class="reveal">
+        <button class="photo" aria-label="Open Jashn Lawns photographs"><img id="hall" width="720" height="540" loading="lazy" alt=""></button>
+        <figcaption>Inside Jashn Lawns, Lucknow</figcaption>
+      </figure>
+      <div>
+        <h2>The venue</h2>
+        <details open name="venue"><summary>The lawn</summary><p>An open-air setting for the wedding procession, evening conversations and a meal with friends. Ask us how the space can work for your guest list.</p></details>
+        <details name="venue"><summary>The indoor stage</summary><p>See the seating and stage in the venue photographs. On a visit, you can walk the route from the entrance and check sightlines from the seats.</p></details>
+        <details name="venue"><summary>Planning a visit</summary><p>Send your preferred date and approximate guest count on WhatsApp. Ask about availability, timings and arrangements before you travel.</p><a class="link" data-chat="I’d like to arrange a visit. When can I come by?">Arrange a visit</a></details>
+        <button class="link" id="photos">View venue photographs</button>
+      </div>
+    </div>
+  </section>
+  <section id="celebrations">
+    <div class="editorial">
+      <figure class="reveal"><img data-art="bouquet" loading="lazy" alt="Sunlight on a wedding bouquet"></figure>
+      <div><h2>Celebration<br><i>inspiration</i></h2><p>Flowers in the afternoon light, long tables for dinner and a canopy of lights as evening falls.</p>
+      <small>Stock photography for inspiration. These images do not show Jashn Lawns.</small></div>
+      <figure class="reveal"><img data-art="garden" loading="lazy" alt="Garden ceremony with flowers lining an aisle"></figure>
+    </div>
+    <div class="spread"><figure class="reveal"><img data-art="lights" loading="lazy" alt="Warm lights above a reception floor"></figure>
+    <figure class="reveal"><img data-art="table" loading="lazy" alt="Flowers and glassware along a wedding table"></figure></div>
+  </section>
+  <section id="location" tabindex="-1">
+    <div><h2>Visit <i>Jashn Lawns</i></h2><address></address>
+    <a class="link" id="directions" target="_blank" rel="noopener">Get directions ↗</a></div>
+    <iframe title="Jashn Lawn, Khargapur Road, Lucknow" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  </section>
 </main>
-<footer class="ftr" id="footer"></footer>
-<script src="assets-config.js"></script>
-<script src="config.js"></script>
-<script src="config-extra.js"></script>
-<script src="main.js"></script>
+<footer><a class="brand" href="#top">Jashn Lawns</a><a id="phone"></a><a data-chat>WhatsApp ↗</a></footer>
+<dialog aria-label="Jashn Lawns photographs">
+  <form method="dialog"><button autofocus>Close ×</button></form>
+  <figure><img alt=""><figcaption aria-live="polite"></figcaption></figure>
+  <div><button id="prev">← Previous</button><button id="next">Next →</button></div>
+</dialog>
 </body>
 </html>

@@ -5,6 +5,13 @@ function photo(file, width, height, group, title, alt, saturation, brightness, c
     grade: 'saturate(' + saturation + ') brightness(' + brightness + ') contrast(' + contrast + ')' };
 }
 window.ASSETS = {
+  logo: '',
+  editorial: {
+    bouquet:'assets/editorial/bouquet.jpg',
+    table:'assets/editorial/table.jpg',
+    garden:'assets/editorial/garden.jpg',
+    lights:'assets/editorial/lights.jpg'
+  },
   video: 'assets/jashn/entrance.mp4',
   poster: 'assets/jashn/entrance.jpg',
   gallery: {

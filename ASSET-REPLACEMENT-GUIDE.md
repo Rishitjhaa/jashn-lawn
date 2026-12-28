@@ -1,17 +1,14 @@
-# Jashn Lawns media
+# Jashn Lawns
 
-All site media lives in assets/jashn. Edit assets-config.js to change the video, poster, or gallery entries.
+The site serves index.html directly. Edit config.js for contact and map details. The temporary workers.dev target is defined in wrangler.jsonc.
 
-## Homepage
+Set ASSETS.logo in assets-config.js to an approved image path to replace the text wordmark. ASSETS.video and ASSETS.poster use the actual Jashn entrance. The gallery holds the business profile photographs. Update file names, dimensions, alt text and CSS grading in the same file as originals arrive.
 
-- entrance.mp4 is a muted 696 × 466 H.264 loop derived from the supplied screen recording. It uses the clean portion after 10.5 seconds with a short crossfade. Keep the focus near the centre for portrait displays.
-- entrance.jpg is the opening frame. It stays visible while loading, if playback fails or if reduced motion is enabled.
-- hall.png is the 4:3 venue feature. Edit the venues, celebrate and gallery lists in config-extra.js to change the homepage selections.
+The separate inspiration sequence uses stock images under the [Unsplash licence](https://unsplash.com/license). Keep its disclosure while any stock imagery remains. Replace paths in ASSETS.editorial and descriptions in index.html.
 
-## Photos
+- [table](https://images.unsplash.com/photo-1519225421980-715cb0215aed)
+- [bouquet](https://images.unsplash.com/photo-1519741497674-611481863552)
+- [garden](https://images.unsplash.com/photo-1523438885200-e635ba2c371e)
+- [lights](https://images.unsplash.com/photo-1510076857177-7470076d4098)
 
-Each photo entry takes the PNG filename without its extension, pixel width, pixel height, category, caption, alt text, saturation, brightness and contrast. The final three factors default visually to neutral at 1. They are applied in CSS, preserving the files. To switch formats change the photo helper to use the new extension.
-
-Add new photo keys to the relevant catalogue group in config-extra.js. Keep the natural dimensions accurate to reserve space. For best results replace the 141 and 200 pixel thumbnails with full-resolution originals of the same scenes. Check faces, signs and flowers in the viewer and on mobile.
-
-The site serves static files directly. Use wrangler deploy --dry-run to validate packaging without publishing.
+Cormorant Garamond is self-hosted under the SIL Open Font License in assets/fonts/OFL.txt.
