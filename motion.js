@@ -43,6 +43,63 @@
   document.querySelectorAll('main h1, main h2, .editorial p, #traditions p, .invitation p')
     .forEach(block => lines.observe(block));
 
+  const story = document.querySelector('.stage-story');
+  if (story) setupStage(story);
+
+  function setupStage(root) {
+    const pin = root.querySelector('.welcome');
+    const curtain = root.querySelector('.stage-curtain');
+    const layers = [...root.querySelectorAll('.stage-frames img, .stage-thought')];
+    const end = root.querySelector('.stage-end');
+    const credit = root.querySelector('small');
+    const enoughRoom = matchMedia('(min-height: 510px)');
+    let active = false, frame = 0, previous = -1;
+
+    // Overlap the expanding frames, leaving time to read at both ends.
+    const interval = (t, start, finish) => Math.max(0, Math.min(1, (t - start) / (finish - start)));
+    function drawStage() {
+      frame = 0;
+      const box = root.getBoundingClientRect();
+      const bar = parseFloat(getComputedStyle(pin).top);
+      const t = interval(bar - box.top, 0, box.height - pin.offsetHeight);
+      if (previous === t) return;
+      previous = t;
+      curtain.style.transform = 'scaleX(' + interval(t, .015, .27) + ')';
+      layers.forEach((layer, i) => {
+        const start = .20 + i * .10;
+        const amount = interval(t, start, start + .24);
+        layer.style.transform = 'scale(' + amount + ')';
+      });
+      const wipe = interval(t, .84, .97);
+      end.style.clipPath = 'inset(0 ' + (50 * (1 - wipe)) + '%)';
+      credit.style.opacity = 1 - interval(t, .6, .76);
+    }
+    function schedule() {
+      if (active && !frame) frame = requestAnimationFrame(drawStage);
+    }
+    function configure() {
+      active = enoughRoom.matches && !reduced.matches;
+      root.classList.toggle('is-staged', active);
+      cancelAnimationFrame(frame);
+      previous = -1;
+      frame = 0;
+      if (active) {
+        drawStage();
+        window.addEventListener('scroll', schedule, {passive:true});
+      } else {
+        window.removeEventListener('scroll', schedule);
+        end.style.removeProperty('clip-path');
+        credit.style.removeProperty('opacity');
+        layers.forEach(layer => layer.style.removeProperty('transform'));
+      }
+    }
+    reduced.addEventListener('change', configure);
+    enoughRoom.addEventListener('change', configure);
+    window.addEventListener('resize', schedule);
+    new ResizeObserver(schedule).observe(document.querySelector('main'));
+    configure();
+  }
+
   const strip = document.querySelector('.steps');
   if (!strip) return;
   const toggle = document.querySelector('#steps-pause');

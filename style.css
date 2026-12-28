@@ -244,10 +244,48 @@ header .enquire:hover,.invitation .enquire:hover{background:var(--rule);color:va
 .landscape img{position:absolute;inset:0;z-index:-1;mask-image:linear-gradient(to right,transparent,rgba(0,0,0,.09) 25%,#000 68%)}
 .landscape>div{width:40%}
 .landscape p{max-width:29ch;color:var(--ink)}
-.landscape.welcome{justify-content:flex-end}
-.welcome img{mask-image:linear-gradient(to left,transparent,rgba(0,0,0,.03) 30%,#000 66%)}
-.welcome>div{width:35%}
+.landscape.welcome{display:grid;grid-template-columns:65% 35%;align-content:center}
+.welcome>img{mask-image:linear-gradient(to left,transparent,rgba(0,0,0,.03) 30%,#000 66%)}
+.welcome>div{width:auto;grid-column:2}
+.stage-frames{display:none}
+.stage-thought p{margin-bottom:0}
+.stage-end p{margin-top:0}
 .welcome small{position:absolute;bottom:20px;right:4vw}
+
+/* A pinned photo sequence with the regular two-column layout as its fallback. */
+.stage-story.is-staged{--bar:68px;height:calc(270svh - var(--bar))}
+.is-staged .landscape.welcome{
+  position:sticky;top:var(--bar);height:calc(100svh - var(--bar));min-height:0;
+  display:grid;grid-template-columns:1fr;place-items:center;padding:0;
+  overflow:hidden;background:var(--ink);color:var(--paper);text-align:center;
+}
+.is-staged .welcome img{
+  position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;
+  mask-image:none;z-index:auto;object-fit:cover;
+}
+.is-staged .welcome>img{opacity:.52}
+.is-staged .welcome>div{
+  grid-column:auto;
+  position:absolute;inset:0;display:grid;place-content:center;
+  margin:0;padding:6vw;transform-origin:center;
+}
+.is-staged .stage-intro h2{font-size:clamp(46px,6.6vw,128px)}
+.is-staged .stage-frames{pointer-events:none}
+.stage-curtain{position:absolute;inset:0;background:var(--ink);transform:scaleX(0)}
+.is-staged .stage-frames img,.is-staged .stage-thought{transform:scale(0)}
+.is-staged .stage-thought{background:var(--ink)}
+.is-staged .stage-thought p,.is-staged .stage-end p{
+  max-width:24ch;margin:0;font:clamp(30px,min(4vw,6svh),76px)/1.12 var(--serif);letter-spacing:-.025em;
+}
+.is-staged .stage-thought p{color:var(--paper);font-style:italic}
+.is-staged .stage-end{background:var(--cream);clip-path:inset(0 50%)}
+.is-staged .stage-end:focus-within{clip-path:none!important}
+.is-staged .stage-end a{justify-self:center;color:var(--ink);margin-top:clamp(16px,4svh,44px)}
+.is-staged .welcome small{color:white;text-shadow:0 1px 5px #000;pointer-events:none}
+@media(max-width:700px){
+  .stage-story.is-staged{--bar:64px;height:calc(235svh - var(--bar))}
+  .is-staged .stage-intro h2{font-size:clamp(42px,12vw,68px)}
+}
 @media(min-width:961px) and (min-height:700px) and (prefers-reduced-motion:no-preference){
  #celebrations article{position:sticky;top:68px;min-height:calc(100svh - 68px)}
 }
@@ -264,7 +302,8 @@ footer .brand{display:inline-block;font-size:clamp(44px,8vw,135px);letter-spacin
 footer p{font:italic clamp(18px,1.65vw,26px) var(--serif)}
 .foot-base{justify-content:space-between;color:var(--mute);font:17px var(--serif);margin-top:55px}
 @media(max-width:960px){
- .landscape>div{width:48%}
+ article.landscape>div{width:48%}
+ .landscape.welcome{grid-template-columns:52% 48%}
  #traditions{padding:70px 6vw;gap:6vw}
  .landscape{padding:6vw}
 }
@@ -278,10 +317,13 @@ footer p{font:italic clamp(18px,1.65vw,26px) var(--serif)}
  .visit{padding-top:58px}
  #traditions{display:block;padding-block:55px}
  #traditions figure{margin-bottom:32px}
- .landscape{display:block;min-height:0;padding:0 0 48px}
- .landscape img,.welcome img{position:static;width:100%;height:auto;aspect-ratio:1.28;mask-image:linear-gradient(black 70%,transparent)}
+ .landscape,.landscape.welcome{display:block;min-height:0;padding:0 0 48px}
+ .landscape img{position:static;width:100%;height:auto;aspect-ratio:1.28;mask-image:linear-gradient(black 70%,transparent)}
  .landscape>div{width:auto;margin:-12px 7vw 0;position:relative}
  .landscape p{max-width:100%;margin:18px 0}
+ .welcome .stage-thought,.welcome .stage-end{margin-top:0}
+ .welcome .stage-thought p{margin-bottom:0}
+ .welcome .stage-end p{margin-top:0}
  .welcome small{right:7vw;bottom:12px;font-size:11px}
  .invitation{margin:42px 5vw 0;padding:44px 6vw}
  .invitation .enquire{font-size:19px;padding-inline:12px}
