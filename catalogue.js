@@ -49,30 +49,4 @@
   addEventListener("hashchange", function () { apply(location.hash.slice(1) || "all", true); });
   apply(location.hash.slice(1) || "all", false);
 
-  // ---- lightbox (prev/next, swipe, Esc, close button, focus trap) ----
-  var lb = document.createElement("div"); lb.className = "clb"; lb.hidden = true; lb.setAttribute("role", "dialog"); lb.setAttribute("aria-modal", "true"); lb.setAttribute("aria-label", "Photo viewer");
-  lb.innerHTML = '<button type="button" class="clb-x" aria-label="Close">Close</button><button type="button" class="clb-p" aria-label="Previous photo">Previous</button><figure><img alt=""><figcaption></figcaption></figure><button type="button" class="clb-n" aria-label="Next photo">Next</button>';
-  document.body.appendChild(lb);
-  var img = $("img", lb), cap = $("figcaption", lb), list = [], idx = 0, from = null, tx = null;
-  var visible = function () { return [].slice.call(document.querySelectorAll(".cgrp:not([hidden]) .ct")); };
-  var show = function (n) {
-    idx = (n + list.length) % list.length; var t = list[idx]; lb.classList.add("sw");
-    img.onload = function () { lb.classList.remove("sw"); }; img.onerror = function () { lb.classList.remove("sw"); };
-    img.style.filter = t.querySelector("img").style.filter; img.src = t.dataset.src; img.alt = t.dataset.alt; cap.textContent = t.dataset.alt + "  \u00b7  " + (idx + 1) + " / " + list.length;
-    lb.classList.toggle("single", list.length < 2); var nx = new Image(); nx.src = list[(idx + 1) % list.length].dataset.src;
-  };
-  let closeTimer;
-  var open = function (t) { clearTimeout(closeTimer); list = visible(); from = t; lb.hidden = false; document.body.classList.add("clb-open"); show(list.indexOf(t)); requestAnimationFrame(function () { lb.classList.add("on"); }); $(".clb-x", lb).focus(); };
-  var close = function () { if (lb.hidden) return; lb.classList.remove("on"); document.body.classList.remove("clb-open"); closeTimer = setTimeout(function () { lb.hidden = true; }, still ? 0 : 300); if (from) from.focus({ preventScroll: true }); };
-  $("#cSections").addEventListener("click", function (e) { var t = e.target.closest(".ct"); if (t) open(t); });
-  $(".clb-x", lb).onclick = close; $(".clb-p", lb).onclick = function () { show(idx - 1); }; $(".clb-n", lb).onclick = function () { show(idx + 1); };
-  lb.addEventListener("click", function (e) { if (e.target === lb || e.target.tagName === "FIGURE") close(); });
-  lb.addEventListener("pointerdown", function (e) { tx = e.clientX; });
-  lb.addEventListener("pointerup", function (e) { if (tx === null) return; var d = e.clientX - tx; tx = null; if (Math.abs(d) > 50) show(idx + (d < 0 ? 1 : -1)); });
-  document.addEventListener("keydown", function (e) {
-    if (lb.hidden) return;
-    if (e.key === "Escape") close(); else if (e.key === "ArrowRight") show(idx + 1); else if (e.key === "ArrowLeft") show(idx - 1);
-    else if (e.key === "Tab") { var f = [].slice.call(lb.querySelectorAll("button")).filter(function (b) { return b.offsetParent; }), n = f.indexOf(document.activeElement); e.preventDefault(); f[(n + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus(); }
-  });
-
 })();

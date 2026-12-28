@@ -102,91 +102,71 @@
 
   const strip = document.querySelector('.steps');
   if (!strip) return;
-  const toggle = document.querySelector('#steps-pause');
-  const names = ['table', 'garden', 'wedding', 'bouquet', 'ceremony', 'lights', 'mehndi'];
-  const tiles = names.map(name => {
+  const touch = matchMedia('(pointer:coarse)');
+  const tiles = ['table','garden','wedding','bouquet','ceremony','lights','mehndi'].map(name=>{
     const img = new Image();
-    img.alt = '';
+    img.alt = document.querySelector('[data-art="'+name+'"][alt]:not([alt=""])').alt;
     img.loading = 'lazy';
-    img.decoding = 'async';
     img.draggable = false;
     img.src = ASSETS.editorial[name];
     strip.append(img);
     return img;
   });
-
-  let width, count, unit;
-  let phase = .3, last = 0, frame = 0, speed = 0;
-  let visible = false, paused = false, drag = null;
-  // Project equally spaced steps onto a widening scale. Shared edges keep
-  // adjacent photos touching, even as each changes size during a drag.
+  let phase = .3, drag, frame;
   function draw() {
-    const edge = t => Math.expm1(.28 * t) * unit;
-    tiles.forEach((tile, i) => {
-      const t = (i + 1 - phase + tiles.length) % tiles.length - 1;
-      const x = edge(t);
-      const size = edge(t + 1) - x;
-      tile.style.transform = 'translate3d(' + x + 'px,0,0) scale(' + ((size + .7) / (width * .32)) + ')';
+    frame = 0;
+    const box = strip.getBoundingClientRect();
+    const width = box.width;
+    if (!width) return;
+    const count = width <= 700 ? 4 : 6;
+    const progress = touch.matches || reduced.matches ? 0 :
+      Math.max(0, Math.min(1,(innerHeight-box.top)/(innerHeight+box.height)));
+    const offset = phase + progress * tiles.length;
+    const edge = t => Math.expm1(.28*t)*width/Math.expm1(.28*count);
+    tiles.forEach((tile,i)=>{
+      const t = (i+1-offset+tiles.length*2)%tiles.length-1;
+      const x = edge(t), size = edge(t+1)-x;
+      tile.style.transform = 'translate3d('+x+'px,0,0) scale('+((size+.7)/(width*.32))+')';
+      tile.tabIndex = x+size>12 && x<width-12 ? 0 : -1;
     });
   }
-  function resize() {
-    width = strip.clientWidth;
-    count = width <= 700 ? 4 : 6;
-    unit = width / Math.expm1(.28 * count);
-    draw();
+  function schedule() {
+    if (!frame) frame = requestAnimationFrame(draw);
   }
-  resize();
-  new ResizeObserver(resize).observe(strip);
-
-  function advance(amount) {
-    phase = ((phase + amount) % tiles.length + tiles.length) % tiles.length;
-    draw();
+  function move(delta) {
+    phase = ((phase+delta)%tiles.length+tiles.length)%tiles.length;
+    schedule();
   }
-  function tick(time) {
-    const dt = last ? Math.min(time - last, 50) : 0;
-    last = time;
-    speed += (.00032 - speed) * (1 - Math.exp(-dt / 260));
-    advance(dt * speed);
-    frame = requestAnimationFrame(tick);
+  new ResizeObserver(schedule).observe(strip);
+  let visible = false;
+  function syncScroll() {
+    if (visible && !touch.matches && !reduced.matches) {
+      window.addEventListener('scroll',schedule,{passive:true});
+    } else window.removeEventListener('scroll',schedule);
+    schedule();
   }
-  function sync() {
-    cancelAnimationFrame(frame);
-    last = 0;
-    toggle.hidden = reduced.matches;
-    if (visible && !paused && !drag && !document.hidden && !reduced.matches) {
-      frame = requestAnimationFrame(tick);
-    }
-  }
-  new IntersectionObserver(([entry]) => {
+  reduced.addEventListener('change',syncScroll);
+  touch.addEventListener('change',syncScroll);
+  new IntersectionObserver(([entry])=>{
     visible = entry.isIntersecting;
-    sync();
+    syncScroll();
   }).observe(strip);
-  reduced.addEventListener('change', sync);
-  document.addEventListener('visibilitychange', sync);
-  toggle.onclick = () => {
-    paused = !paused;
-    toggle.textContent = paused ? 'Resume motion' : 'Pause motion';
-    sync();
+  document.querySelector('#step-next').onclick = ()=>move(1);
+  strip.onpointerdown = e=>{
+    if (!e.isPrimary || e.button!==0) return;
+    drag = {id:e.pointerId,start:e.clientX,last:e.clientX,sliding:false};
+    e.target.setPointerCapture(e.pointerId);
   };
-  strip.onpointerdown = e => {
-    if (reduced.matches || !e.isPrimary || e.button !== 0) return;
-    strip.setPointerCapture(e.pointerId);
-    drag = {id:e.pointerId, x:e.clientX, time:e.timeStamp};
-    speed = 0;
-    sync();
+  strip.onpointermove = e=>{
+    if (drag?.id!==e.pointerId) return;
+    if (!drag.sliding && Math.abs(drag.start-e.clientX)<6) return;
+    drag.sliding = true;
+    move((drag.last-e.clientX)*(strip.clientWidth<=700?4:6)/strip.clientWidth);
+    drag.last = e.clientX;
   };
-  strip.onpointermove = e => {
-    if (drag?.id !== e.pointerId || reduced.matches) return;
-    const shift = (drag.x - e.clientX) * count / width;
-    speed = Math.max(-.003, Math.min(.003, shift / Math.max(e.timeStamp - drag.time, 8)));
-    drag.x = e.clientX;
-    drag.time = e.timeStamp;
-    advance(shift);
-  };
-  strip.onlostpointercapture = e => {
-    if (drag?.id !== e.pointerId) return;
-    if (e.timeStamp - drag.time > 100) speed = 0;
-    drag = null;
-    sync();
-  };
+  strip.addEventListener('click',e=>{
+    if (e.detail && drag?.sliding) e.stopPropagation();
+  });
+  strip.onpointercancel = ()=>drag=null;
+  draw();
 })();

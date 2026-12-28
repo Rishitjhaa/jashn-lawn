@@ -11,12 +11,12 @@
 <meta property="og:type" content="website">
 <link rel="icon" href="favicon.svg">
 <link rel="preload" as="font" href="assets/fonts/cormorant.woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=stage1">
+<link rel="stylesheet" href="style.css?v=photos2">
 <script defer src="config.js?v=serif2"></script>
 <script defer src="assets-config.js?v=serif2"></script>
 <script defer src="shared.js?v=serif2"></script>
-<script defer src="main.js?v=serif2"></script>
-<script defer src="motion.js?v=stage1"></script>
+<script defer src="main.js?v=photos2"></script>
+<script defer src="motion.js?v=photos2"></script>
 </head>
 <body id="top">
 <a class="skip" href="#venue">Skip to venue</a>
@@ -88,8 +88,8 @@
     </div>
     <div class="visit">
       <figure class="reveal">
-        <button class="photo" aria-label="Open Jashn Lawns photographs"><img id="hall" width="720" height="540" loading="lazy" alt=""></button>
-        <figcaption>Inside Jashn Lawns, Lucknow</figcaption>
+        <div class="venue-show" aria-live="polite"></div>
+        <div class="venue-options" aria-label="Choose a venue photograph" role="group"></div>
       </figure>
       <div>
         <h2>The venue</h2>
@@ -106,10 +106,10 @@
         <h2>Family<br><i>celebrations</i></h2>
         <p>One afternoon with close friends or an evening with the whole family?</p>
       </div>
-      <div class="steps" aria-hidden="true"></div>
+      <div class="steps" role="group" aria-label="Celebration photographs"></div>
       <div class="chapter-note">
         <small>Stock photographs for inspiration, separate from our venue gallery.</small>
-        <button type="button" id="steps-pause" hidden>Pause motion</button>
+        <button type="button" id="step-next">Next photo</button>
       </div>
     </div>
     <article class="landscape" id="mehndi">
@@ -150,10 +150,7 @@
   </section>
 </main>
 <footer></footer>
-<dialog id="gallery" aria-label="Jashn Lawns photographs">
-  <form method="dialog"><button autofocus>Close</button></form>
-  <figure><img alt=""><figcaption aria-live="polite"></figcaption></figure>
-  <div><button id="prev">Previous</button><button id="next">Next</button></div>
-</dialog>
+
+<script defer src="viewer.js?v=photos2"></script>
 </body>
 </html>

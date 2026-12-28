@@ -36,6 +36,8 @@ drawer.onclick = event => {
 const video = $('video'), motion = $('#motion');
 video.poster = ASSETS.poster;
 video.muted = true;
+const portrait = matchMedia('(max-aspect-ratio: 3/4)');
+portrait.addEventListener('change', syncVideo);
 let paused = false;
 let failed = false;
 function syncVideo() {
@@ -44,7 +46,8 @@ function syncVideo() {
     video.pause();
     return;
   }
-  if (!video.hasAttribute('src')) video.src = matchMedia('(max-aspect-ratio: 3/4)').matches ? ASSETS.portraitVideo : ASSETS.video;
+  const source = portrait.matches ? ASSETS.portraitVideo : ASSETS.video;
+  if (video.getAttribute('src') !== source) video.src = source;
   video.play().catch(() => motion.textContent = 'Play background video');
 }
 video.onerror = () => {
@@ -78,36 +81,59 @@ const reveal = new IntersectionObserver(entries => {
 all('.reveal').forEach(el => reveal.observe(el));
 all('[data-art]').forEach(img => img.src = ASSETS.editorial[img.dataset.art]);
 
-const photos = Object.values(ASSETS.gallery);
-const dialog = $('#gallery');
-function display(img, photo) {
-  img.alt = photo.alt;
+const venueShow = $('.venue-show'), options = $('.venue-options');
+const venuePhotos = ['hall','gateway','dining','stage','walkway'].map(key => ASSETS.gallery[key]);
+let selected = -1, interacted = false;
+function choose(index) {
+  if (index === selected) return;
+  const previous = venueShow.lastElementChild;
+  const p = venuePhotos[index];
+  const button = document.createElement('button');
+  button.className = 'venue-slide';
+  button.setAttribute('aria-label','Enlarge ' + p.title);
+  const img = new Image(p.width,p.height);
+  img.src = p.src;
+  img.alt = p.alt;
+  img.style.filter = p.grade;
+  const caption = document.createElement('span');
+  caption.textContent = p.title;
+  button.append(img,caption);
+  venueShow.replaceChildren(...(previous ? [previous] : []),button);
+  if (previous) {
+    previous.inert = true;
+    previous.setAttribute('aria-hidden','true');
+    if (!reduced.matches) {
+      const anim = button.animate([
+        {clipPath:'inset(50% 50% round 14px)'},
+        {clipPath:'inset(0% 0% round 0px)'}
+      ],{duration:740,easing:'cubic-bezier(.65,0,.22,1)'});
+      anim.onfinish = () => previous.remove();
+    } else previous.remove();
+  }
+  selected = index;
+  [...options.children].forEach((item,i)=>item.setAttribute('aria-pressed',String(i===index)));
+}
+venuePhotos.forEach((photo,i)=>{
+  const button = document.createElement('button');
+  button.setAttribute('aria-label',photo.title);
+  const img = new Image(photo.width,photo.height);
   img.src = photo.src;
+  img.alt = '';
   img.style.filter = photo.grade;
-}
-display($('#hall'), ASSETS.gallery.hall);
-let current = 0;
-function show(n) {
-  current = (n + photos.length) % photos.length;
-  const photo = photos[current];
-  display($('#gallery img'),photo);
-  $('#gallery img').style.maxWidth = Math.min(850,photo.width * 2) + 'px';
-  $('#gallery figcaption').textContent = photo.title;
-}
-$('.photo').onclick = () => {
-  show(photos.indexOf(ASSETS.gallery.hall));
-  dialog.showModal();
-};
-$('#prev').onclick = () => show(current - 1);
-$('#next').onclick = () => show(current + 1);
-dialog.onkeydown = e => {
-  if (e.key === 'ArrowLeft') show(current - 1);
-  if (e.key === 'ArrowRight') show(current + 1);
-};
-let start;
-dialog.ontouchstart = e => start = e.touches[0].clientX;
-dialog.ontouchend = e => {
-  const delta = start - e.changedTouches[0].clientX;
-  if (Math.abs(delta) > 55) show(current + Math.sign(delta));
-};
-dialog.onclick = e => { if (e.target === dialog) dialog.close(); };
+  button.append(img);
+  button.onclick = () => {
+    interacted = true;
+    if (selected === i) venueShow.lastElementChild.click();
+    else choose(i);
+  };
+  options.append(button);
+});
+choose(0);
+venueShow.addEventListener('pointerdown',()=>interacted=true);
+new IntersectionObserver(([entry],observer)=>{
+  if (!entry.isIntersecting) return;
+  observer.disconnect();
+  setTimeout(()=>{
+    if (!interacted && !reduced.matches && !document.querySelector('dialog[open]') && !venueShow.matches(':focus-within')) choose(1);
+  },1500);
+},{threshold:.35}).observe(venueShow);
