@@ -12,8 +12,8 @@ window.ASSETS = {
     garden:'assets/editorial/garden.jpg',
     lights:'assets/editorial/lights.jpg'
   },
-  video: 'assets/jashn/entrance.mp4',
-  poster: 'assets/jashn/entrance.jpg',
+  video: 'assets/editorial/candlelight.mp4',
+  poster: 'assets/editorial/candlelight.jpg',
   gallery: {
     gateway: photo('gateway',200,143,'Venue','The entrance','Illuminated Jashn Lawn sign above a red and gold entrance',.84,1.08,1.04),
     stage: photo('gold-stage',200,143,'Décor','Florals in gold','White flowers and red circular frames around the wedding sofa',.8,.99,1.03),

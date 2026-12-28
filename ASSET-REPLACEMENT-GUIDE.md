@@ -2,7 +2,9 @@
 
 The site serves index.html directly. Edit config.js for contact and map details. The temporary workers.dev target is defined in wrangler.jsonc.
 
-Set ASSETS.logo in assets-config.js to an approved image path to replace the text wordmark. ASSETS.video and ASSETS.poster use the actual Jashn entrance. The gallery holds the business profile photographs. Update file names, dimensions, alt text and CSS grading in the same file as originals arrive.
+Set ASSETS.logo in assets-config.js to an approved image path to replace the text wordmark. The gallery holds the business profile photographs. Update file names, dimensions, alt text and CSS grading in the same file as originals arrive.
+
+ASSETS.video and ASSETS.poster use a silent loop and still from [Lighted Candles and Flowers on the Table](https://www.pexels.com/video/lighted-candles-and-flowers-on-the-table-7707326/) under the [Pexels licence](https://www.pexels.com/license/). To restore the actual venue entrance, use assets/jashn/entrance.mp4 and assets/jashn/entrance.jpg and remove the stock footage caption in index.html.
 
 The separate inspiration sequence uses stock images under the [Unsplash licence](https://unsplash.com/license). Keep its disclosure while any stock imagery remains. Replace paths in ASSETS.editorial and descriptions in index.html.
 

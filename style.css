@@ -32,6 +32,7 @@ header.solid .brand,header.open .brand{opacity:1;visibility:visible;transform:tr
 .hero video,.hero:after{position:absolute;inset:0;z-index:-1}
 .hero video{transform:translateY(var(--shift,0));filter:saturate(.68) sepia(.12);object-position:48% 48%}
 .hero:after{content:"";background:rgba(36,25,20,.49)}
+.footage{position:absolute;bottom:18px;right:4.5vw;font-size:11px;color:#fffdf7;letter-spacing:.04em}
 .title{padding-top:50px;animation:enter 1.15s var(--ease)}
 .title p{letter-spacing:.29em}
 h1,h2{font:400 clamp(48px,5vw,86px)/1 var(--serif);letter-spacing:-.045em}
